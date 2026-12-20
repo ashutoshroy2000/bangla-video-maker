@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+build/
+out.mp4
+*.mp4
+*.mp3
+*.wav
+clips/
+config.json
+.DS_Store
