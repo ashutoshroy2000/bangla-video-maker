@@ -199,7 +199,9 @@ def main(argv=None):
     # 4) original synthesized music bed (soft chord), ducked under voice,
     #    final loudness normalized to -14 LUFS
     run(["ffmpeg", "-y", "-v", "error",
-         "-i", silent, "-i", voice, "-i", hook_png, "-i", sub_png,
+         "-i", silent, "-i", voice,
+         "-loop", "1", "-t", f"{dur:.2f}", "-i", hook_png,
+         "-loop", "1", "-t", f"{dur:.2f}", "-i", sub_png,
          "-f", "lavfi", "-i",
          "aevalsrc=0.05*sin(2*PI*220*t)+0.04*sin(2*PI*277*t)"
          "+0.04*sin(2*PI*330*t):s=48000",
